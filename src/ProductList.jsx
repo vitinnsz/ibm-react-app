@@ -1,78 +1,141 @@
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import Header from './Header.jsx'
-import { addToCart, selectCartItemsById } from './CartSlice.jsx'
+import { addItem, selectCartItemsById } from './CartSlice.jsx'
 import heroImg from './assets/hero.png'
 import reactImg from './assets/react.svg'
 import viteImg from './assets/vite.svg'
 
 const PLANTS = [
   {
-    id: 'snake-plant',
-    name: 'Espada-de-São-Jorge',
+    id: 'easy-snake-plant',
+    name: 'Snake Plant',
     price: 39.9,
-    category: 'Fáceis de Cuidar',
+    category: 'Easy Care',
     image: heroImg,
   },
   {
-    id: 'pothos',
-    name: 'Jiboia',
-    price: 29.9,
-    category: 'Fáceis de Cuidar',
+    id: 'easy-pothos',
+    name: 'Pothos',
+    price: 39.9,
+    category: 'Easy Care',
     image: reactImg,
   },
   {
-    id: 'zz-plant',
-    name: 'Zamioculca',
+    id: 'easy-zz-plant',
+    name: 'ZZ Plant',
     price: 59.9,
-    category: 'Fáceis de Cuidar',
+    category: 'Easy Care',
     image: viteImg,
   },
   {
-    id: 'monstera',
-    name: 'Costela-de-Adão',
-    price: 89.9,
-    category: 'Folhagens',
+    id: 'easy-spider-plant',
+    name: 'Spider Plant',
+    price: 34.9,
+    category: 'Easy Care',
     image: heroImg,
   },
   {
-    id: 'calathea',
-    name: 'Calatéia',
-    price: 69.9,
-    category: 'Folhagens',
+    id: 'easy-rubber-plant',
+    name: 'Rubber Plant',
+    price: 64.9,
+    category: 'Easy Care',
     image: reactImg,
   },
   {
-    id: 'peace-lily',
-    name: 'Lírio-da-Paz',
+    id: 'easy-peace-lily',
+    name: 'Peace Lily',
     price: 49.9,
-    category: 'Folhagens',
+    category: 'Easy Care',
     image: viteImg,
   },
   {
-    id: 'succulent-mix',
-    name: 'Mix de Suculentas',
-    price: 24.9,
-    category: 'Cactos e Suculentas',
+    id: 'foliage-monstera',
+    name: 'Monstera',
+    price: 89.9,
+    category: 'Foliage',
     image: heroImg,
   },
   {
-    id: 'cactus',
-    name: 'Cacto Mini',
-    price: 19.9,
-    category: 'Cactos e Suculentas',
+    id: 'foliage-calathea',
+    name: 'Calathea',
+    price: 69.9,
+    category: 'Foliage',
     image: reactImg,
   },
   {
-    id: 'haworthia',
+    id: 'foliage-philodendron',
+    name: 'Philodendron',
+    price: 54.9,
+    category: 'Foliage',
+    image: viteImg,
+  },
+  {
+    id: 'foliage-anthurium',
+    name: 'Anthurium',
+    price: 72.9,
+    category: 'Foliage',
+    image: heroImg,
+  },
+  {
+    id: 'foliage-fiddle-leaf-fig',
+    name: 'Fiddle Leaf Fig',
+    price: 99.9,
+    category: 'Foliage',
+    image: reactImg,
+  },
+  {
+    id: 'foliage-chinese-evergreen',
+    name: 'Chinese Evergreen',
+    price: 58.9,
+    category: 'Foliage',
+    image: viteImg,
+  },
+  {
+    id: 'succulents-mix',
+    name: 'Succulent Mix',
+    price: 24.9,
+    category: 'Succulents',
+    image: heroImg,
+  },
+  {
+    id: 'succulents-mini-cactus',
+    name: 'Mini Cactus',
+    price: 19.9,
+    category: 'Succulents',
+    image: reactImg,
+  },
+  {
+    id: 'succulents-haworthia',
     name: 'Haworthia',
     price: 22.9,
-    category: 'Cactos e Suculentas',
+    category: 'Succulents',
+    image: viteImg,
+  },
+  {
+    id: 'succulents-echeveria',
+    name: 'Echeveria',
+    price: 21.9,
+    category: 'Succulents',
+    image: heroImg,
+  },
+  {
+    id: 'succulents-aloe',
+    name: 'Aloe Vera',
+    price: 27.9,
+    category: 'Succulents',
+    image: reactImg,
+  },
+  {
+    id: 'succulents-jade-plant',
+    name: 'Jade Plant',
+    price: 28.9,
+    category: 'Succulents',
     image: viteImg,
   },
 ]
 
-export default function ProductList() {
+export default function ProductList({ onNavigate }) {
   const dispatch = useDispatch()
   const itemsById = useSelector(selectCartItemsById)
 
@@ -87,9 +150,9 @@ export default function ProductList() {
 
   return (
     <div className="page">
-      <Header />
+      <Header currentPage="products" onNavigate={onNavigate} />
       <main className="container">
-        <h1 className="pageTitle">Plantas</h1>
+        <h1 className="pageTitle">Plants</h1>
         {categories.map(([categoryName, plants]) => (
           <section key={categoryName} className="category">
             <h2 className="category__title">{categoryName}</h2>
@@ -108,16 +171,16 @@ export default function ProductList() {
                     <div className="card__body">
                       <div className="card__name">{plant.name}</div>
                       <div className="card__price">
-                        R$ {plant.price.toFixed(2)}
+                        ${plant.price.toFixed(2)}
                       </div>
                     </div>
                     <button
                       type="button"
                       className="button"
                       disabled={inCart}
-                      onClick={() => dispatch(addToCart(plant))}
+                      onClick={() => dispatch(addItem(plant))}
                     >
-                      {inCart ? 'Adicionado' : 'Add to Cart'}
+                      {inCart ? 'Added' : 'Add to Cart'}
                     </button>
                   </article>
                 )
@@ -129,4 +192,3 @@ export default function ProductList() {
     </div>
   )
 }
-

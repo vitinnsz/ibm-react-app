@@ -44,21 +44,27 @@
   border-color: var(--border);
 }
 
+.background-image {
+  background-image: url('./assets/hero.png');
+  background-size: cover;
+  background-position: center;
+}
+
 .landing {
   min-height: 100svh;
   display: grid;
   place-items: center;
   padding: 28px 16px;
   box-sizing: border-box;
-  background-image: linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.55),
-      rgba(0, 0, 0, 0.55)
-    ),
-    url('./assets/hero.png');
-  background-size: cover;
-  background-position: center;
+  position: relative;
   color: #fff;
+}
+
+.landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .landing__content {
@@ -70,6 +76,8 @@
   backdrop-filter: blur(8px);
   box-sizing: border-box;
   border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+  z-index: 1;
 }
 
 .landing__brand {
@@ -87,10 +95,12 @@
   color: #fff;
 }
 
-.about {
+.about-us-container {
   margin: 0;
-  max-width: 62ch;
+  max-width: 70ch;
   opacity: 0.95;
+  display: grid;
+  gap: 10px;
 }
 
 .landing__cta {

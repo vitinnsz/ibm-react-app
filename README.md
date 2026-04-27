@@ -1,6 +1,6 @@
-# Paradise Nursery (IBM Final Project)
+# e-plantShopping — Paradise Nursery (IBM Final Project)
 
-Paradise Nursery is a simple shopping front-end built as a final project for an IBM coursework. The app lets users browse indoor plants, add them to a cart, and adjust quantities before checkout.
+Paradise Nursery (e-plantShopping) is a simple shopping front-end built as a final project for an IBM coursework. The app lets users browse indoor plants, add them to a cart, and adjust quantities before checkout.
 
 ## Features
 

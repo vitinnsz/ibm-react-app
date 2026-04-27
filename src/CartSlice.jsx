@@ -8,35 +8,38 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addToCart(state, action) {
+    addItem(state, action) {
       const item = action.payload
-      if (state.itemsById[item.id]) return
+      const existing = state.itemsById[item.id]
+      if (existing) {
+        existing.quantity += 1
+        return
+      }
       state.itemsById[item.id] = { ...item, quantity: 1 }
     },
-    increaseQuantity(state, action) {
+    removeItem(state, action) {
       const id = action.payload
-      const existing = state.itemsById[id]
-      if (!existing) return
-      existing.quantity += 1
+      delete state.itemsById[id]
     },
-    decreaseQuantity(state, action) {
-      const id = action.payload
+    updateQuantity(state, action) {
+      const { id, quantity, change } = action.payload
       const existing = state.itemsById[id]
       if (!existing) return
-      existing.quantity -= 1
+
+      if (typeof quantity === 'number') {
+        existing.quantity = quantity
+      } else if (typeof change === 'number') {
+        existing.quantity += change
+      }
+
       if (existing.quantity <= 0) {
         delete state.itemsById[id]
       }
     },
-    removeFromCart(state, action) {
-      const id = action.payload
-      delete state.itemsById[id]
-    },
   },
 })
 
-export const { addToCart, increaseQuantity, decreaseQuantity, removeFromCart } =
-  cartSlice.actions
+export const { addItem, removeItem, updateQuantity } = cartSlice.actions
 
 export const selectCartItemsById = (state) => state.cart.itemsById
 
@@ -55,4 +58,3 @@ export const selectTotalCost = (state) =>
   )
 
 export default cartSlice.reducer
-

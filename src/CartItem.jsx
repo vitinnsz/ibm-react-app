@@ -1,44 +1,44 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
 import Header from './Header.jsx'
 import {
-  decreaseQuantity,
-  increaseQuantity,
-  removeFromCart,
+  removeItem,
   selectCartItems,
-  selectTotalCost,
-  selectTotalQuantity,
+  updateQuantity,
 } from './CartSlice.jsx'
 
-export default function CartItem() {
+export default function CartItem({ onNavigate }) {
   const dispatch = useDispatch()
   const items = useSelector(selectCartItems)
-  const totalQuantity = useSelector(selectTotalQuantity)
-  const totalCost = useSelector(selectTotalCost)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalCost = items.reduce((sum, item) => sum + item.quantity * item.price, 0)
 
   return (
     <div className="page">
-      <Header />
+      <Header currentPage="cart" onNavigate={onNavigate} />
       <main className="container">
-        <h1 className="pageTitle">Carrinho</h1>
+        <h1 className="pageTitle">Shopping Cart</h1>
 
         <div className="cartSummary">
           <div className="cartSummary__row">
-            <span>Total de plantas:</span>
+            <span>Total plants:</span>
             <strong>{totalQuantity}</strong>
           </div>
           <div className="cartSummary__row">
-            <span>Custo total:</span>
-            <strong>R$ {totalCost.toFixed(2)}</strong>
+            <span>Total cost:</span>
+            <strong>${totalCost.toFixed(2)}</strong>
           </div>
         </div>
 
         {items.length === 0 ? (
           <div className="empty">
-            <p>Seu carrinho está vazio.</p>
-            <Link className="button" to="/products">
-              Continuar comprando
-            </Link>
+            <p>Your cart is empty.</p>
+            <button
+              type="button"
+              className="button"
+              onClick={() => onNavigate('products')}
+            >
+              Continue Shopping
+            </button>
           </div>
         ) : (
           <>
@@ -55,9 +55,9 @@ export default function CartItem() {
                   <div className="cartRow__info">
                     <div className="cartRow__name">{item.name}</div>
                     <div className="cartRow__meta">
-                      <span>Unitário: R$ {item.price.toFixed(2)}</span>
+                      <span>Unit price: ${item.price.toFixed(2)}</span>
                       <span>
-                        Total: R$ {(item.price * item.quantity).toFixed(2)}
+                        Total: ${(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
                   </div>
@@ -67,19 +67,23 @@ export default function CartItem() {
                       <button
                         type="button"
                         className="qty__btn"
-                        onClick={() => dispatch(decreaseQuantity(item.id))}
-                        aria-label={`Diminuir ${item.name}`}
+                        onClick={() =>
+                          dispatch(updateQuantity({ id: item.id, change: -1 }))
+                        }
+                        aria-label={`Decrease ${item.name}`}
                       >
                         −
                       </button>
-                      <span className="qty__value" aria-label="Quantidade">
+                      <span className="qty__value" aria-label="Quantity">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         className="qty__btn"
-                        onClick={() => dispatch(increaseQuantity(item.id))}
-                        aria-label={`Aumentar ${item.name}`}
+                        onClick={() =>
+                          dispatch(updateQuantity({ id: item.id, change: 1 }))
+                        }
+                        aria-label={`Increase ${item.name}`}
                       >
                         +
                       </button>
@@ -88,9 +92,9 @@ export default function CartItem() {
                     <button
                       type="button"
                       className="linkButton"
-                      onClick={() => dispatch(removeFromCart(item.id))}
+                      onClick={() => dispatch(removeItem(item.id))}
                     >
-                      Excluir
+                      Delete
                     </button>
                   </div>
                 </article>
@@ -98,9 +102,13 @@ export default function CartItem() {
             </div>
 
             <div className="cartFooter">
-              <Link className="button button--secondary" to="/products">
-                Continuar comprando
-              </Link>
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => onNavigate('products')}
+              >
+                Continue Shopping
+              </button>
               <button
                 type="button"
                 className="button"
@@ -115,4 +123,3 @@ export default function CartItem() {
     </div>
   )
 }
-
