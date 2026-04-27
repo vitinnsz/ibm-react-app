@@ -1,0 +1,58 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = {
+  itemsById: {},
+}
+
+const cartSlice = createSlice({
+  name: 'cart',
+  initialState,
+  reducers: {
+    addToCart(state, action) {
+      const item = action.payload
+      if (state.itemsById[item.id]) return
+      state.itemsById[item.id] = { ...item, quantity: 1 }
+    },
+    increaseQuantity(state, action) {
+      const id = action.payload
+      const existing = state.itemsById[id]
+      if (!existing) return
+      existing.quantity += 1
+    },
+    decreaseQuantity(state, action) {
+      const id = action.payload
+      const existing = state.itemsById[id]
+      if (!existing) return
+      existing.quantity -= 1
+      if (existing.quantity <= 0) {
+        delete state.itemsById[id]
+      }
+    },
+    removeFromCart(state, action) {
+      const id = action.payload
+      delete state.itemsById[id]
+    },
+  },
+})
+
+export const { addToCart, increaseQuantity, decreaseQuantity, removeFromCart } =
+  cartSlice.actions
+
+export const selectCartItemsById = (state) => state.cart.itemsById
+
+export const selectCartItems = (state) => Object.values(state.cart.itemsById)
+
+export const selectTotalQuantity = (state) =>
+  Object.values(state.cart.itemsById).reduce(
+    (sum, item) => sum + item.quantity,
+    0,
+  )
+
+export const selectTotalCost = (state) =>
+  Object.values(state.cart.itemsById).reduce(
+    (sum, item) => sum + item.quantity * item.price,
+    0,
+  )
+
+export default cartSlice.reducer
+
